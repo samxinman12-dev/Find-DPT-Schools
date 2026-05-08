@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DPT School Finder</title>
+    <meta
+      name="description"
+      content="Find Doctor of Physical Therapy programs by state, starting with North Carolina."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="eyebrow">Doctor of Physical Therapy directory</p>
+          <h1 id="page-title">Find DPT schools by state.</h1>
+          <p class="intro">
+            Start with a state, compare accredited physical therapy programs,
+            and quickly see tuition notes, observation hours, and prerequisite
+            expectations.
+          </p>
+          <form class="finder" aria-label="School search controls">
+            <label for="state">State</label>
+            <select id="state" name="state">
+              <option selected>North Carolina</option>
+            </select>
+          </form>
+        </div>
+      </section>
+
+      <section class="state-map-section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <p class="eyebrow">Choose a state</p>
+          <h2 id="map-title">Explore DPT programs across the U.S.</h2>
+        </div>
+        <div class="state-map" id="state-map" aria-label="United States map"></div>
+      </section>
+
+      <aside class="map-ad" aria-label="Potential advertisement space">
+        <span>Ad space</span>
+        <p>Placement between the map and school results.</p>
+      </aside>
+
+      <div class="content-shell">
+        <section class="results" id="programs" aria-labelledby="results-title">
+          <div class="results__header">
+            <div>
+              <p class="eyebrow" id="selected-state-label">North Carolina</p>
+              <h2 id="results-title">Available DPT programs</h2>
+            </div>
+            <p class="updated">Pre-2025 demo data</p>
+          </div>
+
+          <div class="filters" aria-label="Program type filters">
+            <button class="filter is-active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="Public">Public</button>
+            <button class="filter" type="button" data-filter="Private">Private</button>
+          </div>
+
+          <label class="school-search" for="school-search">
+            <span>Search schools</span>
+            <input
+              id="school-search"
+              type="search"
+              placeholder="Search by school or city"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="program-list" id="program-list"></div>
+          <p class="empty-state" id="empty-state" hidden>
+            Program data for this state is coming soon. North Carolina is the
+            first pilot state.
+          </p>
+        </section>
+
+        <aside class="ad-rail" aria-label="Potential advertisement space">
+          <div class="ad-slot">
+            <span>Ad space</span>
+            <p>Future sponsor, application service, or student resource placement.</p>
+          </div>
+          <div class="ad-slot ad-slot--small">
+            <span>Ad space</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <template id="program-row">
+      <article class="program-row">
+        <button class="program-toggle" type="button">
+          <span class="program-summary">
+            <span class="program-name"></span>
+            <span class="tuition"></span>
+          </span>
+          <span class="school-type"></span>
+        </button>
+        <div class="program-details" hidden>
+          <p class="school-location"></p>
+          <dl class="facts">
+            <div>
+              <dt>Observation hours</dt>
+              <dd class="observation"></dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd class="prerequisites"></dd>
+            </div>
+            <div>
+              <dt>Application notes</dt>
+              <dd class="application"></dd>
+            </div>
+          </dl>
+          <a class="source-link" target="_blank" rel="noreferrer">Official DPT program page</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="./capte-programs.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
